@@ -1,0 +1,560 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
+
+/* Fonts */
+@font-face {
+    font-family: 'I Eat Crayons';
+    src: url('i_eat_crayons.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Alte Haas Grotesk';
+    src: url('AlteHaasGroteskRegular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body,
+input,
+button,
+.handwriting {
+    font-family: 'Alte Haas Grotesk', 'Helvetica Neue', Arial, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+h1,
+h2,
+h1.handwriting,
+h2.handwriting {
+    font-family: 'I Eat Crayons', 'Caveat', cursive;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+    overflow-x: hidden;
+}
+
+/* Screen transitions */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    background: #ffffff;
+    color: #000000;
+}
+
+.screen.hidden-left {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen.hidden-right {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen.active {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Seed image */
+.seed-img {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Seed placeholder */
+.seed-placeholder {
+    display: none;
+    width: 160px;
+    height: 200px;
+    border: 2px dashed #000;
+    border-radius: 9999px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #555;
+}
+
+/* Back button */
+.back-btn {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 5;
+    background: none;
+    border: 1.5px solid #000;
+    border-radius: 9999px;
+    padding: 6px 16px;
+    font-size: 1rem;
+    color: #000;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.back-btn:hover,
+.back-btn:focus-visible {
+    background: #000;
+    color: #fff;
+}
+
+/* Watering can button */
+.watering-can-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+.watering-can-img {
+    width: 200px;
+    height: auto;
+    display: block;
+    transform-origin: 70% 60%;
+    transition: transform 0.4s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+/* Hover tilt */
+.watering-can-btn:hover .watering-can-img,
+.watering-can-btn:focus-visible .watering-can-img {
+    transform: rotate(-18deg);
+}
+.watering-can-btn:focus-visible {
+    outline: 2px dashed #000;
+    outline-offset: 8px;
+}
+
+/* Seed floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Page 3 */
+.p3-layout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: min(30vw, 380px);
+    position: relative;
+    z-index: 1;
+}
+.p3-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.p3-hint {
+    color: #555;
+    font-size: 1rem;
+    margin: 4px 0 0;
+}
+
+/* Flower panel */
+.flower-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(30vw, 380px);
+    display: flex;
+    flex-direction: column;
+    padding: 84px 0 0 24px;
+    pointer-events: none;
+    z-index: 0;
+}
+.flower-text {
+    order: -1;
+    margin-bottom: 8px;
+}
+.flower-frame {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.flower-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+.flower-placeholder {
+    display: none;
+    width: 100%;
+    height: 100%;
+    border: 2px dashed #000;
+    border-radius: 16px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #555;
+}
+.flower-in { animation: flowerIn 0.5s ease; }
+@keyframes flowerIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+.flower-name {
+    font-family: 'I Eat Crayons', 'Caveat', cursive;
+    font-size: 2.2rem;
+    line-height: 1;
+    margin: 0;
+}
+.flower-traits {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 8px 0 0;
+}
+.flower-about {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #333;
+    margin: 6px 0 0;
+    max-width: 330px;
+}
+
+/* Seed ring */
+.seed-ring {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    perspective: 900px;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    outline: none;
+}
+.seed-ring:active { cursor: grabbing; }
+.ring-track {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) translateY(30px);
+    border: 1.5px dashed #d4d4d4;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.ring-seed {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform;
+}
+.ring-seed img {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+.ring-seed-label {
+    margin-top: 6px;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.ring-seed.is-front .ring-seed-label { opacity: 1; }
+.ring-seed img { position: relative; z-index: 1; }
+.ring-seed.is-front { cursor: pointer; }
+
+
+.grow-btn {
+    margin-top: 8px;
+    border: 2px solid #000;
+    border-radius: 9999px;
+    background: none;
+    padding: 10px 32px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.grow-btn:hover,
+.grow-btn:focus-visible {
+    background: #000;
+    color: #fff;
+}
+
+/* Choose button */
+.choose-btn {
+    margin-top: 4px;
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    font-size: 1.5rem;
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.choose-btn:hover,
+.choose-btn:focus-visible {
+    transform: scale(1.08);
+}
+.choose-btn:focus-visible {
+    outline: 2px dashed #000;
+    outline-offset: 4px;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .p3-layout {
+        padding-left: 0;
+        padding-top: 40px;
+    }
+    .flower-panel {
+        width: 42vw;
+        padding: 0 0 0 8px;
+        top: auto;
+        height: 30vh;
+    }
+    .flower-text {
+        position: fixed;
+        top: 22px;
+        right: 20px;
+        text-align: right;
+    }
+    .flower-text { max-width: 52vw; }
+    .flower-name { font-size: 1.7rem; }
+    .flower-traits { font-size: 0.68rem; margin-top: 4px; }
+    .flower-about { font-size: 0.72rem; line-height: 1.35; margin-top: 4px; }
+    .seed-ring { height: 260px; }
+}
+
+/* Page 4 */
+.p4-wrap {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.p4-wrap[hidden] { display: none; }
+.p4-sub {
+    color: #555;
+    font-size: 1rem;
+    margin: 4px 0 0;
+    max-width: 520px;
+}
+
+/* Floating keyword images */
+.kw-stage {
+    position: relative;
+    width: 100%;
+    height: 440px;
+}
+.kw-seed {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150px;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+    animation: seedBob 4s ease-in-out infinite;
+}
+@keyframes seedBob {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    50%      { transform: translate(-50%, calc(-50% - 10px)) rotate(3deg); }
+}
+.kw-slot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    will-change: transform;
+}
+.kw-pic {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    box-shadow: 0 0 0 2px #000;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.kw-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+.kw-pic.is-blank {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: none;
+    border: 2px dashed #000;
+}
+.kw-label {
+    font-size: 0.9rem;
+    background: #fff;
+    border-radius: 9999px;
+    padding: 2px 10px;
+}
+.kw-slot:hover .kw-pic,
+.kw-slot:focus-visible .kw-pic { transform: scale(1.08); }
+.kw-slot:focus-visible { outline: none; }
+.kw-slot:focus-visible .kw-label { outline: 2px dashed #000; outline-offset: 2px; }
+
+/* Picked */
+.kw-slot.is-picked .kw-pic {
+    box-shadow: 0 0 0 4px #000, 0 0 0 8px #fff, 0 0 0 10px #000;
+    border-style: solid;
+}
+.kw-slot.is-picked .kw-label {
+    background: #000;
+    color: #fff;
+}
+.kw-slot.shake .kw-pic { animation: shake 0.4s ease; }
+@keyframes shake {
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.kw-counter {
+    font-size: 1rem;
+    margin: 0 0 10px;
+    min-height: 1.5em;
+}
+.grow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.grow-btn:disabled:hover {
+    background: none;
+    color: inherit;
+}
+
+/* Results */
+.results-picks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0 16px;
+}
+.chip {
+    background: #000;
+    color: #fff;
+    border-radius: 9999px;
+    padding: 4px 14px;
+    font-size: 0.95rem;
+}
+.results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    width: 100%;
+    max-height: 52vh;
+    overflow-y: auto;
+    text-align: left;
+    border-top: 1.5px solid #000;
+}
+.song {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #ddd;
+}
+.song-num {
+    font-family: 'I Eat Crayons', 'Caveat', cursive;
+    font-size: 1.6rem;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+.song-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.song-title { font-size: 1.05rem; }
+.song-artist { font-size: 0.9rem; color: #555; }
+.song-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+.tag {
+    font-size: 0.75rem;
+    border: 1px solid #bbb;
+    color: #777;
+    border-radius: 9999px;
+    padding: 1px 8px;
+}
+.tag.is-hit {
+    border-color: #000;
+    color: #000;
+}
+.song-link {
+    flex-shrink: 0;
+    border: 1.5px solid #000;
+    border-radius: 9999px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    color: #000;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.song-link:hover,
+.song-link:focus-visible {
+    background: #000;
+    color: #fff;
+}
+.song-empty {
+    padding: 24px 0;
+    text-align: center;
+    color: #555;
+}
+
+@media (max-width: 767px) {
+    .kw-stage { height: 380px; }
+    .kw-seed { width: 110px; }
+    .kw-pic { width: 60px; height: 60px; }
+    .kw-label { font-size: 0.78rem; }
+    .song-link { padding: 6px 10px; }
+}

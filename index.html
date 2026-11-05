@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Your Song Seed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative w-full h-screen handwriting">
+
+    <!-- PAGE 1: INTRO SCREEN -->
+    <section id="page-1" class="screen active z-40 px-6">
+        <div class="text-center cursor-pointer group" onclick="goToPage(2)">
+            <h1 class="handwriting text-6xl md:text-8xl font-bold tracking-wide mb-6 group-hover:scale-105 transition-transform">
+                Plant A Seed?
+            </h1>
+
+            <div class="my-8 flex justify-center items-center">
+                <img
+                    id="seed-photo"
+                    src="seed.png"
+                    alt="A seed waiting to be planted"
+                    class="seed-img animate-float"
+                    onerror="this.style.display='none'; document.getElementById('seed-placeholder').style.display='flex';"
+                >
+                <div id="seed-placeholder" class="seed-placeholder animate-float">
+                    Your seed.png<br>goes here
+                </div>
+            </div>
+
+            <p class="handwriting text-2xl md:text-3xl text-gray-700 tracking-wider underline underline-offset-8">
+                Touch To Plant
+            </p>
+        </div>
+    </section>
+
+    <!-- PAGE 2: NAME & WATERING CAN -->
+    <section id="page-2" class="screen hidden-right z-30 px-6">
+        <button onclick="goToPage(1)" class="back-btn" aria-label="Go back">← Go back</button>
+        <div class="max-w-xl w-full text-center">
+            <h2 class="handwriting text-4xl md:text-6xl font-bold mb-10 leading-tight">
+                "We believe each seed is special and different, like you!"
+            </h2>
+            <p class="handwriting text-3xl mb-8">What's your name, dear seedling?</p>
+
+            <div class="relative max-w-md mx-auto mb-12">
+                <input type="text" id="seedling-name" placeholder="Insert Name..."
+                    class="w-full text-center text-2xl handwriting py-3 border-b-2 border-black bg-transparent focus:outline-none placeholder-gray-400">
+            </div>
+
+            <div class="flex justify-center items-center">
+                <button onclick="goToPage(3)" class="watering-can-btn" aria-label="Water it!">
+                    <img src="watering-can.png" alt="Watering can" class="watering-can-img">
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: COLOR SELECTION CAROUSEL -->
+    <section id="page-3" class="screen hidden-right z-20 px-4 overflow-hidden">
+        <button onclick="goToPage(2)" class="back-btn" aria-label="Go back">← Go back</button>
+        <!-- Flower panel -->
+        <aside class="flower-panel">
+            <div class="flower-frame">
+                <img id="flower-photo" class="flower-img" alt="">
+                <div id="flower-placeholder" class="flower-placeholder"></div>
+            </div>
+            <div class="flower-text" aria-live="polite">
+                <p id="flower-name" class="flower-name"></p>
+                <p id="flower-traits" class="flower-traits"></p>
+                <p id="flower-about" class="flower-about"></p>
+            </div>
+        </aside>
+
+        <div class="p3-layout">
+
+            <div class="p3-main">
+                <h2 class="handwriting text-4xl md:text-5xl font-bold mb-2">Choose your seed's color</h2>
+                <p class="p3-hint">Scroll or drag to spin. Choose 1 that resonates with you most.</p>
+
+                <!-- Seed ring -->
+                <div id="seed-ring" class="seed-ring" tabindex="0" role="listbox" aria-label="Seed colors">
+                    <div id="ring-track" class="ring-track"></div>
+                </div>
+
+                <button onclick="goToPage(4)" class="choose-btn">Choose?</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: VIBES & SONGS -->
+    <section id="page-4" class="screen hidden-right z-10 px-4">
+        <button onclick="goToPage(3)" class="back-btn" aria-label="Go back">← Go back</button>
+
+        <!-- Pick 3 -->
+        <div id="p4-pick" class="p4-wrap">
+            <h2 id="p4-title" class="handwriting text-4xl md:text-5xl font-bold mb-2"></h2>
+            <p id="p4-sub" class="p4-sub"></p>
+
+            <div id="kw-stage" class="kw-stage">
+                <img id="p4-seed" class="kw-seed" alt="" draggable="false">
+            </div>
+
+            <p id="kw-counter" class="kw-counter" aria-live="polite"></p>
+            <button id="get-songs-btn" class="grow-btn" disabled>Get my songs</button>
+        </div>
+
+        <!-- Results -->
+        <div id="p4-results" class="p4-wrap" hidden>
+            <h2 id="results-title" class="handwriting text-4xl md:text-5xl font-bold mb-2"></h2>
+            <div id="results-picks" class="results-picks"></div>
+            <ol id="results-list" class="results-list"></ol>
+            <button id="pick-again-btn" class="grow-btn">Pick again</button>
+        </div>
+    </section>
+
+    <script src="songs.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
