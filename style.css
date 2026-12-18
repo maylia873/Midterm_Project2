@@ -558,3 +558,16 @@ body {
     .kw-label { font-size: 0.78rem; }
     .song-link { padding: 6px 10px; }
 }
+/* Copyright and credits line at the bottom of the intro screen */
+.site-credit {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    width: 100%;
+    padding: 0 16px;
+    text-align: center;
+    font-family: 'Alte Haas Grotesk', sans-serif;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #6b7280;
+}
